@@ -38,3 +38,13 @@ CREATE TABLE IF NOT EXISTS pedidos (
   ValorTotal VARCHAR(20),
   FormaPagamento VARCHAR(30)
 );
+
+Modelo Conceitual:
+
+<img width="885" height="513" alt="WhatsApp Image 2026-09-29 at 17 44 27" src="https://github.com/user-attachments/assets/8ddfebd3-0746-477e-96bc-b2fda02459ad" />
+
+Modelo logico:
+
+<img width="712" height="482" alt="WhatsApp Image 2026-09-29 at 17 46 29" src="https://github.com/user-attachments/assets/b6964fc2-b4bb-4ca0-9a48-44b26c88ecca" />
+
+
