@@ -92,6 +92,11 @@ if(!isset($_SESSION)) session_start();
                 <input type="text" id="login" name="login" placeholder="Escolha um nome de usuario" required autocomplete="off">
             </div>
 
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+            </div>
+
             <div class="dois-campos">
                 <div class="campo">
                     <label for="senha">Senha</label>

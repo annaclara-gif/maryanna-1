@@ -1,3 +1,4 @@
+
 <?php
 if(!isset($_SESSION)) session_start();
 include "app/cons.php";
@@ -5,6 +6,14 @@ require_once "app/DLL.php";
 extract($_POST);
 
 if(isset($b_cadastrar)){
+
+    $email = trim($_POST['email'] ?? '');
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $_SESSION['erro_cadastro'] = 'Informe um e-mail valido.';
+        header('Location: novo-cadastro.php');
+        exit;
+    }
 
     $cpf_limpo = preg_replace('/\D/', '', $cpf);
 
@@ -44,13 +53,16 @@ if(isset($b_cadastrar)){
         exit;
     }
 
-    // Salva dados pessoais na tabela clientes
     $consulta = "INSERT INTO clientes (Id, NomeCompleto, CPF, Endereco, Bairro, Cidade, Estado, CEP) VALUES (NULL, '$nome', '$cpf_limpo', '$endereco', '$bairro', '$cidade', '$estado', '$cep')";
     banco($server, $user, $password, $db, $consulta);
 
-    // Salva login na tabela acessos
     $senha_hash = md5($senha);
-    $consulta   = "INSERT INTO acessos (Id, Usuario, SenhaHash, CPF) VALUES (NULL, '$login', '$senha_hash', '$cpf_limpo')";
+
+    $consulta = "INSERT INTO acessos
+    (Id, Usuario, SenhaHash, CPF, Email)
+    VALUES
+    (NULL, '$login', '$senha_hash', '$cpf_limpo', '$email')";
+
     banco($server, $user, $password, $db, $consulta);
 
     $_SESSION['aviso_entrar'] = 'Cadastro realizado! Faca login para continuar.';
