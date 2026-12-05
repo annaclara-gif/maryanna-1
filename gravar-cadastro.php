@@ -6,7 +6,6 @@ require_once "app/DLL.php";
 extract($_POST);
 
 if(isset($b_cadastrar)){
-
     $email = trim($_POST['email'] ?? '');
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
